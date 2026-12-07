@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ước tính chi phí thiết kế website</title>
+<style>
+/* ===== Biến màu (sáng/tối) ===== */
+:root{--bg:#f5f7fb;--card:#fff;--text:#1b2433;--muted:#667085;--line:#dfe3ec;--accent:#2563eb;--accent-t:#fff;--soft:#eaf0ff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1420;--card:#171e2d;--text:#e8ecf5;--muted:#98a2b3;--line:#2a3347;--soft:#1d2a4a}}
+:root[data-theme="dark"]{--bg:#0f1420;--card:#171e2d;--text:#e8ecf5;--muted:#98a2b3;--line:#2a3347;--soft:#1d2a4a}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.6rem;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.field{margin-bottom:20px}
+.field>label,.lbl{display:block;font-weight:600;margin-bottom:8px}
+.hint{color:var(--muted);font-size:.85rem;margin:-4px 0 8px}
+input[type=text],input[type=number],input[type=tel],input[type=email]{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font-size:1rem}
+input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--text);padding:6px 11px;border-radius:99px;font-size:.85rem;cursor:pointer}
+.chip:hover{border-color:var(--accent)}
+.stepper{display:flex;gap:8px}
+.stepper button{width:44px;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:10px;font-size:1.3rem;cursor:pointer}
+.stepper input{text-align:center}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.opt{border:2px solid var(--line);border-radius:12px;padding:9px;cursor:pointer;background:var(--bg);color:var(--text);text-align:left;font-size:.85rem}
+.opt.on{border-color:var(--accent);background:var(--soft)}
+.sw{display:flex;height:22px;border-radius:6px;overflow:hidden;margin-bottom:6px}
+.sw i{flex:1}
+.custom{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:.9rem}
+.custom input{width:44px;height:34px;border:none;padding:0;background:none}
+.lay{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.lay .opt b{display:block;margin:6px 0 2px}
+.lay .opt span{color:var(--muted);font-size:.8rem}
+.lay svg{width:100%;height:64px;display:block}
+.lay svg rect{fill:var(--line)}
+.lay svg .a{fill:var(--accent)}
+.btn{width:100%;padding:14px;border:none;border-radius:12px;background:var(--accent);color:var(--accent-t);font-size:1.05rem;font-weight:600;cursor:pointer}
+.btn.sec{background:var(--soft);color:var(--text);border:1px solid var(--line)}
+.err{color:#d92d20;font-size:.85rem;min-height:1.2em;margin:6px 0 0}
+/* ===== Kết quả ===== */
+.res{position:sticky;top:12px}
+@media (max-width:860px){.res{position:static}}
+.blurwrap{position:relative}
+.content{transition:filter .5s,opacity .5s}
+.locked .content{filter:blur(9px);opacity:.55;pointer-events:none;user-select:none}
+.ov{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:20px;font-weight:600}
+.locked .ov{display:flex}
+.big{font-size:1.7rem;font-weight:800;color:var(--accent)}
+.kv{background:var(--soft);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.kv small{color:var(--muted);display:block}
+.ai{border-left:4px solid var(--accent);padding:2px 0 2px 12px;margin:8px 0}
+.ai h4{margin:0 0 2px;font-size:.95rem}
+.ai p{margin:0;font-size:.92rem}
+.row{display:flex;gap:8px;margin-top:12px}
+.row .btn{padding:11px;font-size:.95rem}
+.note{color:var(--muted);font-size:.78rem;margin-top:10px}
+.dots::after{content:"";animation:d 1s steps(4) infinite}
+@keyframes d{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+.ct{display:grid;gap:8px;margin-top:14px}.agree{font-size:.85rem;color:var(--muted);display:flex;gap:8px;align-items:flex-start}.agree input{margin-top:3px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Tư vấn &amp; ước tính chi phí thiết kế website</h1>
+  <p class="sub">Điền nhanh 4 thông tin, AI sẽ ước tính chi phí, thời gian và gợi ý phù hợp với bạn.</p>
+
+  <div class="grid">
+    <!-- ================= BIỂU MẪU ================= -->
+    <div class="card" id="form">
+      <div class="field">
+        <label for="industry">1. Công ty bạn làm ngành nghề gì? Bạn muốn làm web gì?</label>
+        <input type="text" id="industry" placeholder="VD: Bán mỹ phẩm online, cần web bán hàng" autocomplete="off">
+        <div class="chips" id="chips"></div>
+      </div>
+
+      <div class="field">
+        <label for="qty">2. Bạn có bao nhiêu sản phẩm/dịch vụ?</label>
+        <div class="stepper">
+          <button type="button" id="minus" aria-label="Giảm">−</button>
+          <input type="number" id="qty" min="0" value="10" inputmode="numeric">
+          <button type="button" id="plus" aria-label="Tăng">+</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="lbl">3. Chọn gam màu</span>
+        <div class="pal" id="pal"></div>
+        <div class="custom"><input type="color" id="cc" value="#8b5cf6" aria-label="Chọn màu tùy ý"><span>Hoặc tự chọn mã màu: <b id="ccv">#8b5cf6</b></span></div>
+      </div>
+
+      <div class="field">
+        <span class="lbl">4. Chọn bố cục</span>
+        <div class="lay" id="lay"></div>
+      </div>
+
+      <button class="btn" id="go" type="button">Ước tính với AI</button>
+      <p class="err" id="err"></p>
+    </div>
+
+    <!-- ================= KẾT QUẢ ================= -->
+    <div class="card res locked" id="res">
+      <h3 style="margin-top:0">AI ước tính giá &amp; dự kiến thời gian</h3>
+      <div class="blurwrap">
+        <div class="content" id="out">
+          <div class="kv"><small>Khoảng giá ước tính</small><span class="big">00.000.000 – 00.000.000 đ</span></div>
+          <div class="kv"><small>Thời gian dự kiến</small><b>00 – 00 ngày làm việc</b></div>
+          <div class="ai"><h4>Nhận xét từ AI</h4><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></div>
+          <div class="ai"><h4>Gợi ý</h4><p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.</p></div>
+        </div>
+        <div class="ov" id="ov">Điền thông tin và bấm “Ước tính với AI”<br>để xem kết quả</div>
+      </div>
+      <div id="actions" hidden>
+        <div class="ct">
+          <b>Để lại thông tin để chúng tôi báo giá chính thức</b>
+          <input type="text" id="cname" placeholder="Họ và tên *" autocomplete="name">
+          <input type="tel" id="cphone" placeholder="Số điện thoại / Zalo *" autocomplete="tel" inputmode="tel">
+          <input type="email" id="cmail" placeholder="Email (không bắt buộc)" autocomplete="email">
+          <input type="text" id="cnote" placeholder="Ghi chú thêm (không bắt buộc)">
+          <!-- Ô bẫy bot: người thật không thấy, bot tự điền -->
+          <input type="text" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+          <label class="agree"><input type="checkbox" id="cagree"> Tôi đồng ý để công ty liên hệ tư vấn theo thông tin trên.</label>
+        </div>
+        <div class="row">
+          <button class="btn sec" id="copy" type="button">Sao chép tóm tắt yêu cầu</button>
+          <button class="btn" id="send" type="button">Gửi yêu cầu báo giá</button>
+        </div>
+        <p class="err" id="serr"></p>
+      </div>
+      <p class="note">* Đây là ước tính tham khảo, báo giá chính thức tùy phạm vi chi tiết.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+	/* ================= CẤU HÌNH ================= */
+	// Bật true + điền endpoint/key để gọi AI thật (chỉ chạy được khi mở file ở máy local / server của bạn).
+	const AI_CONFIG = { useRealAI:false, endpoint:'https://api.anthropic.com/v1/messages', apiKey:'', model:'claude-sonnet-4-6' };
+	// Dán địa chỉ Web App của Google Apps Script vào đây (dạng https://script.google.com/macros/s/.../exec)
+	const SHEET_URL='https://script.google.com/macros/s/AKfycbyceeupCBnDbcioqCnjU56e7mGYW2HG0ywTkou-co_jGttarmK9iv7JMyYzN3_vBo5F8w/exec';
+	const EMAIL_NHAN = 'v8ailab@gmail.com'; // đổi thành email nhận yêu cầu
+
+	/* ================= DỮ LIỆU ================= */
+	// Loại website: giá nền (VNĐ), số ngày nền, từ khóa nhận diện, gợi ý riêng cho ngành
+	const TYPES = {
+	ecom:{name:'Website bán hàng / E-commerce',base:9e6,days:21,kw:['bán hàng','ecommerce','e-commerce','shop','cửa hàng','online','thương mại','mỹ phẩm','thời trang'],
+	tip:'Nên có giỏ hàng, thanh toán online (VNPay/Momo), lọc sản phẩm và tối ưu tốc độ trên điện thoại vì phần lớn khách mua hàng bằng mobile.'},
+	corp:{name:'Website giới thiệu doanh nghiệp',base:5e6,days:12,kw:['giới thiệu','doanh nghiệp','công ty','corporate','thương hiệu'],
+	tip:'Tập trung vào uy tín: trang Về chúng tôi, dự án tiêu biểu, đánh giá khách hàng và form liên hệ rõ ràng.'},
+	re:{name:'Website bất động sản',base:11e6,days:28,kw:['bất động sản','nhà đất','căn hộ','dự án','môi giới'],
+	tip:'Cần bộ lọc theo giá/khu vực/diện tích, thư viện ảnh lớn, bản đồ vị trí và form đăng ký tư vấn nổi bật.'},
+	fnb:{name:'Website F&B / Nhà hàng',base:6e6,days:14,kw:['nhà hàng','quán','cafe','cà phê','f&b','ăn uống','trà sữa','menu','bar'],
+    tip:'Ưu tiên ảnh món ăn đẹp, menu dễ xem, đặt bàn/đặt món nhanh và bản đồ chỉ đường kèm giờ mở cửa.'},
+  edu:{name:'Website giáo dục / Đào tạo',base:9e6,days:24,kw:['giáo dục','đào tạo','trường','khóa học','học','trung tâm','tiếng anh'],
+    tip:'Nên có trang khóa học, lịch khai giảng, đăng ký học thử và (nếu cần) khu vực học viên đăng nhập.'},
+  svc:{name:'Website dịch vụ',base:5.5e6,days:12,kw:['dịch vụ','tư vấn','spa','sửa chữa','vận chuyển','clinic','phòng khám','luật'],
+    tip:'Làm rõ quy trình làm việc, bảng giá/gói dịch vụ và nút gọi/Zalo cố định để tăng tỉ lệ liên hệ.'},
+  other:{name:'Website tùy chỉnh',base:6e6,days:15,kw:[],tip:'Nên chốt rõ mục tiêu chính của website (bán hàng, nhận liên hệ hay xây thương hiệu) trước khi thiết kế.'}
+};
+const CHIPS=[['Bán hàng / E-commerce','ecom'],['Giới thiệu doanh nghiệp','corp'],['Bất động sản','re'],['F&B / Nhà hàng','fnb'],['Giáo dục','edu'],['Dịch vụ','svc']];
+
+const PALETTES=[
+  {id:'blue',name:'Xanh dương hiện đại',c:['#2563eb','#60a5fa','#eff6ff'],why:'tạo cảm giác tin cậy, chuyên nghiệp và công nghệ'},
+  {id:'redblack',name:'Đỏ – Đen năng động',c:['#dc2626','#111827','#f9fafb'],why:'tạo năng lượng, thúc đẩy hành động mua/liên hệ ngay'},
+  {id:'green',name:'Xanh lá thiên nhiên',c:['#16a34a','#86efac','#f0fdf4'],why:'gợi sự tươi mới, an toàn, thân thiện với sức khỏe và môi trường'},
+  {id:'goldblack',name:'Vàng – Đen sang trọng',c:['#d4a017','#111111','#fffbeb'],why:'tạo cảm giác cao cấp, đẳng cấp và đáng tin'},
+  {id:'minimal',name:'Tối giản Trắng – Xám',c:['#374151','#9ca3af','#ffffff'],why:'giúp nội dung và sản phẩm nổi bật, giao diện sạch và dễ nhìn'}
+];
+
+// Bố cục: hệ số giá/thời gian + SVG wireframe nhỏ
+const LAYOUTS=[
+  {id:'hero',name:'Hiện đại chia khối / Hero lớn',desc:'Banner lớn + các khối nội dung xen kẽ',mul:1.0,dmul:1.0,
+   svg:'<rect class="a" x="4" y="4" width="152" height="26" rx="3"/><rect x="4" y="36" width="48" height="24" rx="3"/><rect x="58" y="36" width="48" height="24" rx="3"/><rect x="112" y="36" width="44" height="24" rx="3"/>',
+   why:'Hero lớn gây ấn tượng ngay giây đầu và dẫn khách qua từng khối thông tin theo thứ tự rõ ràng'},
+  {id:'catalog',name:'Catalogue / Lưới sản phẩm',desc:'Lưới thẻ sản phẩm, có bộ lọc',mul:1.15,dmul:1.15,
+   svg:'<rect x="4" y="4" width="152" height="8" rx="3"/><rect class="a" x="4" y="18" width="34" height="20" rx="3"/><rect class="a" x="44" y="18" width="34" height="20" rx="3"/><rect class="a" x="84" y="18" width="34" height="20" rx="3"/><rect class="a" x="124" y="18" width="32" height="20" rx="3"/><rect x="4" y="42" width="34" height="18" rx="3"/><rect x="44" y="42" width="34" height="18" rx="3"/><rect x="84" y="42" width="34" height="18" rx="3"/><rect x="124" y="42" width="32" height="18" rx="3"/>',
+   why:'Dạng lưới giúp khách so sánh và duyệt nhiều sản phẩm nhanh, phù hợp khi danh mục lớn'},
+  {id:'story',name:'Landing page kể chuyện',desc:'Một trang dài, cuộn theo câu chuyện',mul:0.9,dmul:0.85,
+   svg:'<rect class="a" x="4" y="4" width="152" height="14" rx="3"/><rect x="30" y="23" width="100" height="8" rx="3"/><rect x="4" y="36" width="152" height="10" rx="3"/><rect x="30" y="51" width="100" height="9" rx="3"/>',
+   why:'Cấu trúc kể chuyện dẫn dắt cảm xúc từ vấn đề đến giải pháp rồi kêu gọi hành động, phù hợp sản phẩm/dịch vụ trọng tâm'},
+  {id:'min',name:'Tối giản tập trung chuyển đổi',desc:'Ít chi tiết, một nút hành động chính',mul:0.85,dmul:0.8,
+   svg:'<rect x="40" y="6" width="80" height="10" rx="3"/><rect x="30" y="22" width="100" height="14" rx="3"/><rect class="a" x="55" y="44" width="50" height="14" rx="7"/>',
+   why:'Bỏ bớt yếu tố gây xao nhãng để người xem tập trung vào một hành động duy nhất (gọi, đăng ký hoặc mua)'}
+];
+
+/* ================= TRẠNG THÁI ================= */
+const S={type:null,palette:'blue',custom:false,customColor:'#8b5cf6',layout:'hero',calculated:false};
+const $=id=>document.getElementById(id);
+const fmt=n=>new Intl.NumberFormat('vi-VN').format(Math.round(n/1e5)*1e5)+' đ'; // làm tròn 100k
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ================= KHỞI TẠO GIAO DIỆN ================= */
+CHIPS.forEach(([t,k])=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=t;
+  b.onclick=()=>{$('industry').value=t;S.type=k;maybeUpdate()};$('chips').appendChild(b)});
+
+PALETTES.forEach(p=>{const b=document.createElement('button');b.type='button';b.className='opt'+(p.id===S.palette?' on':'');b.dataset.id=p.id;
+  b.innerHTML='<div class="sw">'+p.c.map(c=>'<i style="background:'+c+'"></i>').join('')+'</div>'+p.name;
+  b.onclick=()=>{S.palette=p.id;S.custom=false;mark('pal',b);maybeUpdate()};$('pal').appendChild(b)});
+
+LAYOUTS.forEach(l=>{const b=document.createElement('button');b.type='button';b.className='opt'+(l.id===S.layout?' on':'');
+  b.innerHTML='<svg viewBox="0 0 160 64" aria-hidden="true">'+l.svg+'</svg><b>'+l.name+'</b><span>'+l.desc+'</span>';
+  b.onclick=()=>{S.layout=l.id;mark('lay',b);maybeUpdate()};$('lay').appendChild(b)});
+
+function mark(box,el){[...$(box).children].forEach(c=>c.classList.remove('on'));if(el)el.classList.add('on')}
+
+$('cc').oninput=e=>{S.custom=true;S.customColor=e.target.value;$('ccv').textContent=e.target.value;mark('pal',null);maybeUpdate()};
+$('minus').onclick=()=>{$('qty').value=Math.max(0,(+$('qty').value||0)-5);maybeUpdate()};
+$('plus').onclick=()=>{$('qty').value=(+$('qty').value||0)+5;maybeUpdate()};
+$('qty').oninput=()=>{if(+$('qty').value<0)$('qty').value=0;maybeUpdate()};
+$('industry').oninput=()=>{S.type=null;maybeUpdate()};
+
+/* ================= LOGIC ƯỚC TÍNH ================= */
+// Nhận diện loại website từ nội dung người dùng nhập
+function detectType(text){
+  if(S.type)return S.type;
+  const t=text.toLowerCase();
+  for(const k in TYPES){if(TYPES[k].kw.some(w=>t.includes(w)))return k}
+  return 'other';
+}
+
+// Quy tắc giá: (giá nền × hệ số bố cục) + phụ phí sản phẩm + phụ phí màu tùy chỉnh
+function estimate(data){
+  const T=TYPES[data.type],L=LAYOUTS.find(l=>l.id===data.layout);
+  const n=data.qty;
+  // 10 sản phẩm đầu đã gồm trong giá nền; 11-100: 30k/sp; 101-500: 15k/sp; trên 500: 5k/sp (nhập hàng loạt)
+  const extra=Math.max(0,Math.min(n,100)-10)*30000+Math.max(0,Math.min(n,500)-100)*15000+Math.max(0,n-500)*5000;
+  const brand=data.custom?500000:0;
+  const mid=T.base*L.mul+extra+brand;
+  const days=Math.round((T.days*L.dmul)+Math.min(n,300)/25+(data.custom?1:0));
+  return{min:mid*0.85,max:mid*1.2,dMin:Math.max(5,days-3),dMax:days+4,extra,mid};
+}
+
+/* ================= AI ================= */
+// Giả lập AI thông minh: sinh nhận xét theo ngành, số lượng, màu, bố cục
+function mockAI(d,est){
+  const T=TYPES[d.type],L=LAYOUTS.find(l=>l.id===d.layout),P=PALETTES.find(p=>p.id===d.palette);
+  const n=d.qty;
+  let scale;
+  if(n===0)scale='Bạn chưa có sản phẩm/dịch vụ cụ thể, nên có thể làm trước bản giới thiệu và bổ sung nội dung sau.';
+  else if(n<=10)scale='Với '+n+' sản phẩm/dịch vụ, quy mô nhỏ: nên giới thiệu từng mục thật kỹ bằng ảnh đẹp và mô tả thuyết phục.';
+  else if(n<=100)scale='Với '+n+' sản phẩm/dịch vụ, bạn cần danh mục, tìm kiếm và bộ lọc để khách tìm nhanh.';
+  else scale='Với '+n+' sản phẩm/dịch vụ, nên có hệ thống quản trị, nhập sản phẩm hàng loạt (Excel) và phân trang/lọc nâng cao.';
+  // Cảnh báo bố cục chưa hợp lý với số lượng
+  let warn='';
+  if(d.layout==='min'&&n>20)warn=' Lưu ý: bố cục tối giản sẽ khó trưng bày hơn '+n+' mục, cân nhắc bố cục Catalogue.';
+  if(d.layout==='catalog'&&n<4)warn=' Lưu ý: số sản phẩm còn ít, bố cục lưới có thể trông trống; Landing page kể chuyện sẽ hiệu quả hơn.';
+  const color=d.custom?'Màu tùy chọn '+d.customColor+' giúp thương hiệu của bạn khác biệt; nên giữ tối đa 2–3 màu và kiểm tra độ tương phản chữ để dễ đọc.'
+    :'Gam “'+P.name+'” '+P.why+', rất hợp với '+d.industry+'.';
+  return{
+    overview:'Dựa trên ngành “'+d.industry+'”, loại phù hợp nhất là '+T.name.toLowerCase()+'. '+scale,
+    layout:'Bố cục “'+L.name+'”: '+L.why+'.'+warn,
+    color,
+    tip:T.tip
+  };
+}
+
+// Gọi AI thật (tách riêng). Trả về cùng cấu trúc với mockAI. Lỗi/thiếu key sẽ tự quay về mock.
+async function realAI(d,est){
+  const prompt='Bạn là chuyên gia tư vấn thiết kế website. Ngành: '+d.industry+'; số sản phẩm: '+d.qty+'; gam màu: '+(d.custom?d.customColor:d.palette)+'; bố cục: '+d.layout+
+    '. Trả về DUY NHẤT JSON {"overview":"","layout":"","color":"","tip":""} bằng tiếng Việt, mỗi mục 1-2 câu.';
+  const r=await fetch(AI_CONFIG.endpoint,{method:'POST',headers:{'Content-Type':'application/json','x-api-key':AI_CONFIG.apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+    body:JSON.stringify({model:AI_CONFIG.model,max_tokens:1000,messages:[{role:'user',content:prompt}]})});
+  const j=await r.json();
+  return JSON.parse(j.content.map(x=>x.text||'').join('').replace(/```json|```/g,'').trim());
+}
+
+async function getAdvice(d,est){
+  if(AI_CONFIG.useRealAI&&AI_CONFIG.apiKey){try{return await realAI(d,est)}catch(e){console.warn('AI thật lỗi, dùng giả lập',e)}}
+  await new Promise(r=>setTimeout(r,700)); // giả lập độ trễ để có cảm giác “AI đang nghĩ”
+  return mockAI(d,est);
+}
+
+/* ================= HIỂN THỊ KẾT QUẢ ================= */
+let last=null;
+function collect(){
+  const industry=$('industry').value.trim();
+  return{industry,type:detectType(industry),qty:Math.max(0,+$('qty').value||0),palette:S.palette,custom:S.custom,customColor:S.customColor,layout:S.layout};
+}
+async function run(){
+  const d=collect();
+  if(!d.industry){$('err').textContent='Vui lòng nhập ngành nghề và loại website bạn muốn làm.';$('industry').focus();return}
+  $('err').textContent='';
+  const btn=$('go');btn.disabled=true;btn.innerHTML='AI đang ước tính<span class="dots"></span>';
+  const est=estimate(d),ad=await getAdvice(d,est);
+  const p=d.custom?'Tùy chọn ('+d.customColor+')':PALETTES.find(x=>x.id===d.palette).name;
+  const l=LAYOUTS.find(x=>x.id===d.layout).name;
+  $('out').innerHTML=
+    '<div class="kv"><small>Khoảng giá ước tính</small><span class="big">'+fmt(est.min)+' – '+fmt(est.max)+'</span></div>'+
+    '<div class="kv"><small>Thời gian dự kiến hoàn thành</small><b>'+est.dMin+' – '+est.dMax+' ngày làm việc</b> (khoảng '+Math.ceil(est.dMin/5)+'–'+Math.ceil(est.dMax/5)+' tuần)</div>'+
+    '<div class="ai"><h4>Nhận xét tổng quan</h4><p>'+esc(ad.overview)+'</p></div>'+
+    '<div class="ai"><h4>Vì sao chọn bố cục này</h4><p>'+esc(ad.layout)+'</p></div>'+
+    '<div class="ai"><h4>Về gam màu</h4><p>'+esc(ad.color)+'</p></div>'+
+    '<div class="ai"><h4>Gợi ý thêm</h4><p>'+esc(ad.tip)+'</p></div>';
+  last={d,est,summary:
+    'YÊU CẦU BÁO GIÁ WEBSITE\n- Ngành nghề / loại web: '+d.industry+' ('+TYPES[d.type].name+')\n- Số sản phẩm/dịch vụ: '+d.qty+
+    '\n- Gam màu: '+p+'\n- Bố cục: '+l+'\n- Giá ước tính: '+fmt(est.min)+' – '+fmt(est.max)+'\n- Thời gian dự kiến: '+est.dMin+'–'+est.dMax+' ngày làm việc'};
+  $('res').classList.remove('locked');$('actions').hidden=false;S.calculated=true;
+  btn.disabled=false;btn.textContent='Cập nhật ước tính';
+  if(innerWidth<=860&&!run.scrolled){$('res').scrollIntoView({behavior:'smooth'});run.scrolled=true}
+}
+// Sau lần tính đầu, mọi thay đổi sẽ tự cập nhật (có debounce)
+let timer;function maybeUpdate(){if(!S.calculated)return;clearTimeout(timer);timer=setTimeout(run,350)}
+$('go').onclick=run;
+
+/* ================= SAO CHÉP / GỬI ================= */
+$('copy').onclick=async()=>{
+  if(!last)return;const b=$('copy');
+  try{await navigator.clipboard.writeText(last.summary)}catch(e){
+    const t=document.createElement('textarea');t.value=last.summary;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(_){}t.remove()}
+  b.textContent='Đã sao chép ✓';setTimeout(()=>b.textContent='Sao chép tóm tắt yêu cầu',1800);
+};
+/* ================= GỬI VỀ GOOGLE SHEET ================= */
+let dangGui=false,daGui=false;
+$('send').onclick=async()=>{
+  if(!last||dangGui||daGui)return;
+  const e=$('serr'),b=$('send');e.style.color='';
+  if($('hp').value)return; // bot đã điền ô bẫy -> bỏ qua
+  const name=$('cname').value.trim(),phone=$('cphone').value.replace(/[\s.\-]/g,'');
+  if(!name){e.textContent='Vui lòng nhập họ và tên.';return}
+  if(!/^(0|\+84)\d{9,10}$/.test(phone)){e.textContent='Số điện thoại chưa đúng (VD: 0912345678).';return}
+  if(!$('cagree').checked){e.textContent='Vui lòng tích đồng ý để chúng tôi liên hệ.';return}
+  const {d,est}=last;
+  const payload={name,phone,email:$('cmail').value.trim(),note:$('cnote').value.trim(),
+    industry:d.industry,type:TYPES[d.type].name,qty:d.qty,
+    color:d.custom?'Tùy chọn '+d.customColor:PALETTES.find(p=>p.id===d.palette).name,
+    layout:LAYOUTS.find(l=>l.id===d.layout).name,
+    priceMin:Math.round(est.min),priceMax:Math.round(est.max),days:est.dMin+'-'+est.dMax,summary:last.summary};
+  // Chưa cấu hình Sheet -> dùng tạm email để test
+  if(!SHEET_URL){location.href='mailto:'+EMAIL_NHAN+'?subject='+encodeURIComponent('Yêu cầu báo giá website')+'&body='+encodeURIComponent(last.summary+'\n\nKhách: '+name+' - '+phone);return}
+  dangGui=true;b.disabled=true;b.textContent='Đang gửi…';
+  try{
+    // text/plain + no-cors: tránh lỗi CORS với Apps Script (không đọc được phản hồi, nhưng dữ liệu vẫn được ghi)
+    await fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
+    daGui=true;b.textContent='Đã gửi ✓';e.style.color='#16a34a';
+    e.textContent='Cảm ơn bạn! Chúng tôi sẽ liên hệ trong vòng 24 giờ làm việc.';
+  }catch(err){
+    b.disabled=false;b.textContent='Gửi yêu cầu báo giá';
+    e.textContent='Gửi chưa được, vui lòng thử lại hoặc liên hệ hotline của công ty.';
+  }finally{dangGui=false}
+};
+</script>
+</body>
+</html>
